@@ -88,3 +88,33 @@ INSERT INTO sale_details (sale_id, product_id, quantity, price) VALUES
 (4,12,2,8.00),
 (4,9,4,0.50),
 (5,4,5,1.00);
+
+-- =========================
+-- USUARIOS DE BASE DE DATOS
+-- (los roles se asignan en 04_roles.sql)
+-- =========================
+DO $$
+BEGIN
+  CREATE USER usr_admin     WITH PASSWORD 'admin123';
+  EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
+DO $$
+BEGIN
+  CREATE USER usr_gerente   WITH PASSWORD 'gerente123';
+  EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
+DO $$
+BEGIN
+  CREATE USER usr_vendedor  WITH PASSWORD 'vendedor123';
+  EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
+DO $$
+BEGIN
+  CREATE USER usr_bodeguero WITH PASSWORD 'bodeguero123';
+  EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
+DO $$
+BEGIN
+  CREATE USER usr_cliente   WITH PASSWORD 'cliente123';
+  EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
